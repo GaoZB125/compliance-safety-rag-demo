@@ -1,6 +1,6 @@
 """真实 Milvus 混合检索封装 — Dense + BM25 Sparse + CrossEncoder Reranker。
 
-这是 Mini RAG 检索层的核心，通过 langchain_milvus 的 Milvus 类封装：
+这是 制度合规与安全作业RAG系统演示 检索层的核心，通过 langchain_milvus 的 Milvus 类封装：
   1. Dense 向量检索  — BGE-M3 Embedding 生成的 1024 维稠密向量
   2. Sparse BM25 检索 — Milvus 服务端内置的中文 BM25 分词 + 稀疏向量
   3. CrossEncoder 重排 — BGE Reranker Large 对合并结果精排
@@ -81,7 +81,7 @@ def drop_collection(collection_name: str) -> None:
 
 
 def build_filter_expr(*, source_filter: str | None, kb_version: str) -> str:
-    """构建 Mini RAG 的 Milvus 标量过滤表达式。
+    """构建 制度合规与安全作业RAG系统演示 的 Milvus 标量过滤表达式。
 
     过滤条件（AND 连接）：
       1. kb_version 过滤 — 只返回指定版本的知识库数据
@@ -179,7 +179,7 @@ def rerank(query: str, hits: list[RetrievalHit], top_n: int) -> list[RetrievalHi
 
 
 class MiniMilvusStore:
-    """Mini RAG 的 Milvus 向量存储封装。
+    """制度合规与安全作业RAG系统演示 的 Milvus 向量存储封装。
 
     每个实例对应一个 Milvus 集合（FAQ 集合 或 Doc 集合），
     内部通过 langchain_milvus.Milvus 连接 Milvus 服务。

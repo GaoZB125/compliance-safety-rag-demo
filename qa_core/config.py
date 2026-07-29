@@ -1,9 +1,9 @@
-"""Mini RAG 独立配置模块。
+"""制度合规与安全作业RAG系统演示 独立配置模块。
 
-Mini RAG 是可单独拷贝运行的独立项目：
-  - 读取 mini-rag/.env，其次兼容上一层 .env，最后读取系统环境变量
-  - 读取 mini-rag/scenarios/enterprise_knowledge/scenario.toml
-  - 使用 mini-rag/config/rules.toml 管理查询变体规则
+制度合规与安全作业RAG系统演示 是可单独拷贝运行的独立项目：
+  - 读取 compliance-safety-rag-demo/.env，其次兼容上一层 .env，最后读取系统环境变量
+  - 读取 compliance-safety-rag-demo/scenarios/enterprise_knowledge/scenario.toml
+  - 使用 compliance-safety-rag-demo/config/rules.toml 管理查询变体规则
   - 包名保持 qa_core，方便和完整项目代码结构对照
 """
 
@@ -46,7 +46,7 @@ def parse_env_file(path: Path) -> dict[str, str]:
 
 @lru_cache(maxsize=1)
 def file_env() -> dict[str, str]:
-    """返回 Mini RAG 读取到的 dotenv 配置。"""
+    """返回 制度合规与安全作业RAG系统演示 读取到的 dotenv 配置。"""
     values: dict[str, str] = {}
     for path in reversed(ENV_FILES):
         values.update(parse_env_file(path))
@@ -59,7 +59,7 @@ def loaded_env_files() -> list[str]:
 
 
 def env(name: str, default: str) -> str:
-    """按 mini-rag/.env、上一层 .env、系统环境变量、默认值的顺序取配置。"""
+    """按 compliance-safety-rag-demo/.env、上一层 .env、系统环境变量、默认值的顺序取配置。"""
     value = file_env().get(name)
     if value not in (None, ""):
         return value
@@ -82,7 +82,7 @@ def env_any(names: tuple[str, ...], default: str = "") -> str:
 
 
 def project_path(value: str) -> Path:
-    """把相对路径解析到 mini-rag 根目录；不存在时兼容上一层仓库根目录。"""
+    """把相对路径解析到 compliance-safety-rag-demo 根目录；不存在时兼容上一层仓库根目录。"""
     path = Path(value)
     if path.is_absolute():
         return path
@@ -94,7 +94,7 @@ def project_path(value: str) -> Path:
 
 @dataclass(frozen=True)
 class ScenarioConfig:
-    """Mini RAG 的企业知识库场景配置。"""
+    """制度合规与安全作业RAG系统演示 的企业知识库场景配置。"""
 
     scenario_id: str
     display_name: str
@@ -112,7 +112,7 @@ class ScenarioConfig:
 
 @dataclass(frozen=True)
 class Settings:
-    """Mini RAG 独立运行配置。"""
+    """制度合规与安全作业RAG系统演示 独立运行配置。"""
 
     scenario_id: str = "enterprise_knowledge"
     milvus_uri: str = "http://localhost:19530"
@@ -171,7 +171,7 @@ class Settings:
 
 
 def load_scenario() -> ScenarioConfig:
-    """读取 Mini RAG 自带的 enterprise_knowledge 场景。"""
+    """读取 制度合规与安全作业RAG系统演示 自带的 enterprise_knowledge 场景。"""
     scenario_path = PROJECT_ROOT / "scenarios" / "enterprise_knowledge" / "scenario.toml"
     payload = tomllib.loads(scenario_path.read_text(encoding="utf-8"))
     scenario_root = scenario_path.parent
@@ -193,7 +193,7 @@ def load_scenario() -> ScenarioConfig:
 
 @lru_cache(maxsize=1)
 def get_settings() -> Settings:
-    """返回 Mini RAG 独立 Settings。"""
+    """返回 制度合规与安全作业RAG系统演示 独立 Settings。"""
     return Settings(
         scenario_id=env("ACTIVE_SCENARIO_ID", "enterprise_knowledge"),
         milvus_uri=env("MILVUS_URI", "http://localhost:19530"),

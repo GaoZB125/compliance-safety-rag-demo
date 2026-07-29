@@ -20,7 +20,7 @@
 ## 目录结构
 
 ```text
-mini-rag/
+compliance-safety-rag-demo/
   app.py                         # FastAPI 入口
   qa_core/                       # RAG 核心逻辑
   scripts/                       # 命令行工具

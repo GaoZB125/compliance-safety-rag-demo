@@ -1,7 +1,7 @@
-"""FastAPI 入口 — Mini RAG 的 Web 服务启动文件。
+"""FastAPI 入口 — 制度合规与安全作业RAG系统演示 的 Web 服务启动文件。
 
 提供三个端点：
-  - GET  /       : 返回 Mini RAG 前端页面（static/index.html）
+  - GET  /       : 返回 制度合规与安全作业RAG系统演示 前端页面（static/index.html）
   - GET  /health : 健康检查，返回场景配置、LLM 配置、依赖检查、知识库版本等信息
   - POST /ask    : 核心问答接口，接收用户问题，返回 RAG 答案及检索溯源
 
@@ -14,7 +14,7 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-# 将 mini-rag 根目录加入 Python 搜索路径，确保能 import qa_core 包
+# 将 compliance-safety-rag-demo 根目录加入 Python 搜索路径，确保能 import qa_core 包
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from fastapi import FastAPI, HTTPException
@@ -29,7 +29,7 @@ from qa_core.runtime import check_dependencies, dependency_error_message, friend
 
 
 class AskRequest(BaseModel):
-    """Mini RAG 问答请求体。
+    """制度合规与安全作业RAG系统演示 问答请求体。
 
     Attributes:
         query: 用户当前提出的问题（必填，不能为空）
@@ -52,7 +52,7 @@ app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
 @app.get("/")
 def index() -> FileResponse:
-    """返回 Mini RAG 前端页面（static/index.html）。"""
+    """返回 制度合规与安全作业RAG系统演示 前端页面（static/index.html）。"""
     return FileResponse(STATIC_DIR / "index.html")
 
 

@@ -2,13 +2,13 @@
 
 使用方式：
   # 增量重建（默认：相同 ID 的文档会更新，不删除旧数据）
-  python mini-rag/scripts/rebuild.py
+  python compliance-safety-rag-demo/scripts/rebuild.py
 
   # 完全重建（先删除已有 Milvus 集合，再重新创建）
-  python mini-rag/scripts/rebuild.py --reset-collections
+  python compliance-safety-rag-demo/scripts/rebuild.py --reset-collections
 
   # 自定义版本描述
-  python mini-rag/scripts/rebuild.py --description "更新了动火作业许可制度"
+  python compliance-safety-rag-demo/scripts/rebuild.py --description "更新了动火作业许可制度"
 
 输出：JSON 格式的入库结果（scenario_id、版本号、FAQ 条数、Doc chunk 数）。
 """
@@ -20,7 +20,7 @@ import json
 import sys
 from pathlib import Path
 
-# 将 mini-rag 根目录加入 Python 搜索路径，确保能够 import qa_core 包
+# 将 compliance-safety-rag-demo 根目录加入 Python 搜索路径，确保能够 import qa_core 包
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from qa_core.ingest import rebuild

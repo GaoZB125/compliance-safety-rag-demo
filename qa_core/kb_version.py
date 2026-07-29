@@ -1,8 +1,8 @@
 """MySQL 知识库版本管理 — 与完整项目对齐的建表和版本控制。
 
-Mini RAG 直接使用完整项目的表结构和版本生成逻辑，确保：
+制度合规与安全作业RAG系统演示 直接使用完整项目的表结构和版本生成逻辑，确保：
   - 版本 ID 格式一致（kb_{scenario_id}_{timestamp}_{config_hash}）
-  - 表结构兼容（完整项目可以读取 Mini RAG 创建的版本记录）
+  - 表结构兼容（完整项目可以读取 制度合规与安全作业RAG系统演示 创建的版本记录）
   - 版本状态流转一致（STAGED → ACTIVE → 归档）
 
 两张核心表：
@@ -82,7 +82,7 @@ def stable_hash(*parts: object) -> str:
 class KBVersion:
     """知识库版本记录 — 使用完整项目的表结构。
 
-    虽然 Mini RAG 不直接使用这个数据类进行查询（而是使用原始 SQL），
+    虽然 制度合规与安全作业RAG系统演示 不直接使用这个数据类进行查询（而是使用原始 SQL），
     但它明确了版本记录的结构，方便理解和调试。
 
     Attributes:
@@ -168,7 +168,7 @@ def init_tables(engine: Engine | None = None) -> None:
         - 索引：scenario_id + status（查询活跃版本）
         - 索引：scenario_id + created_at（按时间排序）
         - 字段与完整项目一致，包含 created_by、sources_json、stats_json
-          （Mini RAG 中这些字段值较简单，但保留以保持兼容性）
+          （制度合规与安全作业RAG系统演示 中这些字段值较简单，但保留以保持兼容性）
 
       kb_active_versions:
         - 主键 scenario_id（每个场景只有一个激活版本）

@@ -1,4 +1,4 @@
-"""Mini RAG 单元测试 — 无需启动 Milvus 或 MySQL 即可运行的快速验证。
+"""制度合规与安全作业RAG系统演示 单元测试 — 无需启动 Milvus 或 MySQL 即可运行的快速验证。
 
 测试覆盖：
   1. 场景配置完整性 — 验证 enterprise_knowledge 场景数据真实存在
@@ -9,7 +9,7 @@
   6. 查询变体和追问检测 — 验证改写逻辑的规则匹配
 
 运行方式：
-  cd mini-rag
+  cd compliance-safety-rag-demo
   python -m pytest tests/test_qa_core.py -v
 
 注意：这些测试只验证纯函数逻辑，不依赖 Milvus / MySQL 的运行时连接。
@@ -21,7 +21,7 @@ import sys
 from pathlib import Path
 
 
-# 将 mini-rag 根目录加入 Python 搜索路径
+# 将 compliance-safety-rag-demo 根目录加入 Python 搜索路径
 MINI_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(MINI_ROOT))
 
@@ -123,16 +123,16 @@ def test_query_variants_and_followup_detection() -> None:
     测试场景：
       1. 有历史 + 短追问 + 包含追问问关键词 → needs_rewrite 返回 True
       2. 包含 "流程" 的查询 → 生成包含 "步骤" 的变体
-      3. 变体数量受 Mini RAG RETRIEVAL_VARIANT_MAX 约束
+      3. 变体数量受 制度合规与安全作业RAG系统演示 RETRIEVAL_VARIANT_MAX 约束
     """
     # 追问检测：短追问 + 有关键词 → 需要改写
     assert needs_rewrite("那审批呢", ["动火作业票需要哪些审批"])
 
-    # 变体生成读取 mini-rag/config/rules.toml：流程 → SOP / 处理步骤 / 办理流程
+    # 变体生成读取 compliance-safety-rag-demo/config/rules.toml：流程 → SOP / 处理步骤 / 办理流程
     variants = generate_variants("作业票流程是什么")
     assert variants[0] == "作业票流程是什么"  # 原始查询始终保留
     assert "作业票SOP是什么" in variants
-    assert len(variants) <= 3  # Mini RAG 默认 RETRIEVAL_VARIANT_MAX=2，即原问题 + 2 个额外变体
+    assert len(variants) <= 3  # 制度合规与安全作业RAG系统演示 默认 RETRIEVAL_VARIANT_MAX=2，即原问题 + 2 个额外变体
 
 
 

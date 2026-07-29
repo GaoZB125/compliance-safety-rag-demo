@@ -1,4 +1,4 @@
-"""Mini RAG 运行时依赖检查 — 帮助排查环境问题。
+"""制度合规与安全作业RAG系统演示 运行时依赖检查 — 帮助排查环境问题。
 
 检测 Ask 流程所需的所有 Python 包是否已安装，
 对常见运行时报错给出友好中文提示。
@@ -12,7 +12,7 @@ from dataclasses import dataclass
 
 @dataclass(frozen=True)
 class RuntimeDependency:
-    """Mini RAG 运行时依赖的 Python 包描述。
+    """制度合规与安全作业RAG系统演示 运行时依赖的 Python 包描述。
 
     Attributes:
         module:  import 时使用的模块标识（如 "langchain_milvus"）
@@ -25,7 +25,7 @@ class RuntimeDependency:
     used_by: str
 
 
-# Mini RAG 在线问答流程所必需的全部 Python 依赖清单
+# 制度合规与安全作业RAG系统演示 在线问答流程所必需的全部 Python 依赖清单
 ASK_DEPENDENCIES: tuple[RuntimeDependency, ...] = (
     RuntimeDependency("langchain_milvus", "langchain-milvus", "Milvus 混合检索"),
     RuntimeDependency("pymilvus", "pymilvus", "Milvus 连接"),
@@ -39,7 +39,7 @@ ASK_DEPENDENCIES: tuple[RuntimeDependency, ...] = (
 
 
 def check_dependencies() -> dict[str, object]:
-    """检查当前 Python 环境是否可以运行 Mini RAG 的 Ask 流程。
+    """检查当前 Python 环境是否可以运行 制度合规与安全作业RAG系统演示 的 Ask 流程。
 
     使用 importlib.util.find_spec 检测模块是否可导入（不实际加载模块），
     比 try/except ImportError 更轻量。

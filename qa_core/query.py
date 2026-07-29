@@ -1,14 +1,14 @@
 """查询准备模块 — 追问改写 + 查询变体生成 + 检索计划构建。
 
-这是 Mini RAG 的查询预处理层，对应完整项目中的：
+这是 制度合规与安全作业RAG系统演示 的查询预处理层，对应完整项目中的：
   - intent_classifier.py   (意图识别)
   - query_rewrite.py       (追问改写 + 变体生成)
   - retrieval_plan.py      (检索策略)
 
 当前实现做了简化：
   - 意图识别：仅通过关键词 + 追问判断，不去调用 LLM 分类
-  - 查询变体：读取 mini-rag/config/rules.toml 中的确定性规则，不调用 LLM 生成
-  - 检索计划：读取 Mini RAG 独立 Settings 中的 top_k、阈值和重排参数
+  - 查询变体：读取 compliance-safety-rag-demo/config/rules.toml 中的确定性规则，不调用 LLM 生成
+  - 检索计划：读取 制度合规与安全作业RAG系统演示 独立 Settings 中的 top_k、阈值和重排参数
 
 设计思路：
   先通过小模型/规则做查询理解和多路改写，
@@ -86,8 +86,8 @@ def generate_variants(query: str, max_variants: int | None = None) -> list[str]:
       数据库中可能只有其中一种表达方式的文档。
       用多个变体同时检索，取合并去重结果，可以大幅提高召回率。
 
-    当前读取 mini-rag/config/rules.toml 中的 query_variants.replacements。
-    Mini RAG 只保留规则层，不调用 LLM 扩展规则未覆盖的新词。
+    当前读取 compliance-safety-rag-demo/config/rules.toml 中的 query_variants.replacements。
+    制度合规与安全作业RAG系统演示 只保留规则层，不调用 LLM 扩展规则未覆盖的新词。
     """
     if max_variants is None:
         max_variants = get_settings().retrieval_variant_max + 1
@@ -130,7 +130,7 @@ def prepare_query(query: str, *, history: list[str] | None = None, source_filter
     # 第一步：追问改写
     rewritten = rewrite_query(query, history)
 
-    # 第二步：构建检索计划（参数来自 Mini RAG 独立 Settings）
+    # 第二步：构建检索计划（参数来自 制度合规与安全作业RAG系统演示 独立 Settings）
     plan = RetrievalPlan(
         faq_top_k=settings.faq_top_k,
         doc_top_k=settings.doc_top_k,

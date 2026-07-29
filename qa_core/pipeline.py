@@ -1,6 +1,6 @@
-"""Mini RAG 在线问答 Pipeline — ask 函数主流程编排。
+"""制度合规与安全作业RAG系统演示 在线问答 Pipeline — ask 函数主流程编排。
 
-这是 Mini RAG 的核心入口，串联起一次完整问答的所有阶段：
+这是 制度合规与安全作业RAG系统演示 的核心入口，串联起一次完整问答的所有阶段：
 
   路由决策树：
     用户问题
@@ -119,7 +119,7 @@ def select_context_docs(
 
 
 def ask(query: str, *, history: list[str] | None = None, source_filter: str | None = None) -> AnswerResult:
-    """Mini RAG 核心问答入口 — 从用户问题到最终答案的完整管线。
+    """制度合规与安全作业RAG系统演示 核心问答入口 — 从用户问题到最终答案的完整管线。
 
     阶段详解（带计时）：
       ┌─────────────────────────────────────────────────┐

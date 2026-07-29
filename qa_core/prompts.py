@@ -1,6 +1,6 @@
 """Prompt 构建 — System Prompt 模板 + 上下文组装 + LLM 答案生成。
 
-Mini RAG 的生成层，负责：
+制度合规与安全作业RAG系统演示 的生成层，负责：
   1. 构建 System Prompt（限定角色、约束回答规则）
   2. 组装上下文（文档块编号 + 引用标注 + 长度控制）
   3. 调用 LLM 生成最终答案
@@ -98,7 +98,7 @@ def build_answer_prompt(query: str, context: str, history: list[str]) -> list[tu
 
 
 def generate_answer(query: str, context_docs: list[Document], history: list[str], max_context_chars: int) -> str:
-    """调用 LLM 生成最终答案 — Mini RAG 的生成阶段入口。
+    """调用 LLM 生成最终答案 — 制度合规与安全作业RAG系统演示 的生成阶段入口。
 
     流程：
       1. 构建上下文文本块（文档编号 + 引用 + 长度控制）

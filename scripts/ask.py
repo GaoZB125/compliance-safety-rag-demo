@@ -1,8 +1,8 @@
-"""命令行问答脚本 — 不启动 Web 服务，直接在终端向 Mini RAG 提问。
+"""命令行问答脚本 — 不启动 Web 服务，直接在终端向 制度合规与安全作业RAG系统演示 提问。
 
 使用方式：
-  python mini-rag/scripts/ask.py "动火作业票需要哪些审批" --source-filter compliance
-  python mini-rag/scripts/ask.py "那监护要求呢" --history "动火作业票需要哪些审批"
+  python compliance-safety-rag-demo/scripts/ask.py "动火作业票需要哪些审批" --source-filter compliance
+  python compliance-safety-rag-demo/scripts/ask.py "那监护要求呢" --history "动火作业票需要哪些审批"
 
 输出：JSON 格式的完整答案（含来源引用、路由信息、检索统计）。
 """
@@ -14,7 +14,7 @@ import json
 import sys
 from pathlib import Path
 
-# 将 mini-rag 根目录加入 Python 搜索路径，确保能够 import qa_core 包
+# 将 compliance-safety-rag-demo 根目录加入 Python 搜索路径，确保能够 import qa_core 包
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from qa_core.pipeline import ask

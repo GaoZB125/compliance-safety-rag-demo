@@ -1,4 +1,4 @@
-"""Mini RAG 规则配置，读取 mini-rag/config/rules.toml。"""
+"""制度合规与安全作业RAG系统演示 规则配置，读取 compliance-safety-rag-demo/config/rules.toml。"""
 
 from __future__ import annotations
 
@@ -50,7 +50,7 @@ class QueryVariantRules:
 
 @dataclass(frozen=True)
 class RuleConfig:
-    """Mini RAG 规则配置。"""
+    """制度合规与安全作业RAG系统演示 规则配置。"""
 
     query_variants: QueryVariantRules
 

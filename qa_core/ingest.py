@@ -1,6 +1,6 @@
 """真实数据入库 Pipeline — FAQ + 文档加载 → 切分 → Milvus 写入 → MySQL 版本激活。
 
-Mini RAG 的离线入库流程，对应完整项目中的 indexing/ 模块。
+制度合规与安全作业RAG系统演示 的离线入库流程，对应完整项目中的 indexing/ 模块。
 
 入库流程概览：
   1. 扫描场景数据目录中的 FAQ CSV 和业务文档
@@ -150,7 +150,7 @@ def load_document_chunks(kb_version: str) -> tuple[list[Document], list[str]]:
 
 
 def rebuild(*, reset_collections: bool = False, description: str = "compliance safety rebuild") -> dict[str, object]:
-    """重建 Mini RAG 知识库 — FAQ + 文档全部重新入库。
+    """重建 制度合规与安全作业RAG系统演示 知识库 — FAQ + 文档全部重新入库。
 
     完整流程：
       1. (可选) 删除已有 Milvus 集合 — 完全重建
