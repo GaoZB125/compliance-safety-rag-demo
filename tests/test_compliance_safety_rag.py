@@ -10,20 +10,21 @@
 
 运行方式：
   cd compliance-safety-rag-demo
-  python -m pytest tests/test_qa_core.py -v
+  python -m pytest tests/test_compliance_safety_rag.py -v
 
 注意：这些测试只验证纯函数逻辑，不依赖 Milvus / MySQL 的运行时连接。
 """
 
 from __future__ import annotations
 
+import re
 import sys
 from pathlib import Path
 
 
 # 将 compliance-safety-rag-demo 根目录加入 Python 搜索路径
-MINI_ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(MINI_ROOT))
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PROJECT_ROOT))
 
 from qa_core.config import SCENARIO
 from qa_core.ingest import load_faq_documents
@@ -90,11 +91,10 @@ def test_kb_version_id_matches_full_project_shape() -> None:
     版本 ID 应符合：kb_{scenario_id}_{timestamp}_{hash} 格式。
     例如：kb_enterprise_knowledge_20250618_143052_a1b2c3d4
 
-    注意：ID 不能以 "mini_" 开头（这会导致与企业级版本命名不兼容）。
+    版本 ID 中应包含场景标识、UTC 时间戳和 8 位配置摘要。
     """
     version = new_kb_version()
-    assert version.startswith("kb_enterprise_knowledge_")
-    assert not version.startswith("mini_"), "版本 ID 不应包含 mini_ 前缀"
+    assert re.fullmatch(r"kb_enterprise_knowledge_\d{8}_\d{6}_[0-9a-f]{8}", version)
 
 
 def test_retrieval_filter_keeps_data_scope_boundary() -> None:

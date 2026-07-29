@@ -16,8 +16,7 @@ from functools import lru_cache
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-REPO_ROOT = PROJECT_ROOT.parent
-ENV_FILES = (PROJECT_ROOT / ".env", REPO_ROOT / ".env")
+ENV_FILES = (PROJECT_ROOT / ".env",)
 
 DEFAULT_TENANT_ID = "default"
 DEFAULT_DATASET_ID = "default"
@@ -55,7 +54,7 @@ def file_env() -> dict[str, str]:
 
 def loaded_env_files() -> list[str]:
     """返回实际存在的 dotenv 文件。"""
-    return [str(path) for path in ENV_FILES if path.exists()]
+    return [path.name for path in ENV_FILES if path.exists()]
 
 
 def env(name: str, default: str) -> str:
@@ -82,14 +81,11 @@ def env_any(names: tuple[str, ...], default: str = "") -> str:
 
 
 def project_path(value: str) -> Path:
-    """把相对路径解析到 compliance-safety-rag-demo 根目录；不存在时兼容上一层仓库根目录。"""
+    """把相对路径解析到 compliance-safety-rag-demo 根目录。"""
     path = Path(value)
     if path.is_absolute():
         return path
-    local_path = PROJECT_ROOT / path
-    if local_path.exists():
-        return local_path
-    return REPO_ROOT / path
+    return PROJECT_ROOT / path
 
 
 @dataclass(frozen=True)
@@ -119,7 +115,7 @@ class Settings:
     mysql_host: str = "127.0.0.1"
     mysql_port: int = 3306
     mysql_user: str = "root"
-    mysql_password: str = "root123"
+    mysql_password: str = "change-me"
     mysql_database: str = "subjects_kg"
     embedding_model_path: Path = PROJECT_ROOT / "models" / "bge-m3"
     reranker_model_path: Path = PROJECT_ROOT / "models" / "bge-reranker-large"
@@ -200,7 +196,7 @@ def get_settings() -> Settings:
         mysql_host=env("MYSQL_HOST", "127.0.0.1"),
         mysql_port=int(env("MYSQL_PORT", "3306")),
         mysql_user=env("MYSQL_USER", "root"),
-        mysql_password=env("MYSQL_PASSWORD", "root123"),
+        mysql_password=env("MYSQL_PASSWORD", "change-me"),
         mysql_database=env("MYSQL_DATABASE", "subjects_kg"),
         embedding_model_path=project_path(env("EMBEDDING_MODEL_PATH", "models/bge-m3")),
         reranker_model_path=project_path(env("RERANKER_MODEL_PATH", "models/bge-reranker-large")),

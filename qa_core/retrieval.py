@@ -178,7 +178,7 @@ def rerank(query: str, hits: list[RetrievalHit], top_n: int) -> list[RetrievalHi
     return reranked[:top_n]
 
 
-class MiniMilvusStore:
+class ComplianceMilvusStore:
     """制度合规与安全作业RAG系统演示 的 Milvus 向量存储封装。
 
     每个实例对应一个 Milvus 集合（FAQ 集合 或 Doc 集合），
@@ -226,7 +226,7 @@ class MiniMilvusStore:
                 embedding_function=get_embeddings(),
                 builtin_function=bm25_function(),
                 collection_name=self.collection_name,
-                connection_args=connection_args(f"mini_{self.collection_name}"),
+                connection_args=connection_args(f"compliance_demo_{self.collection_name}"),
                 vector_field=["dense", "sparse"],
                 text_field="text",
                 primary_field="pk",
@@ -326,21 +326,21 @@ class MiniMilvusStore:
         )
 
 
-def faq_store() -> MiniMilvusStore:
+def faq_store() -> ComplianceMilvusStore:
     """FAQ 集合的 Milvus 存储实例。
 
     FAQ 集合存储企业常见问题及其标准答案，
     检索命中高置信度时可直接返回答案，不走 LLM 生成。
     """
-    return MiniMilvusStore(SCENARIO.faq_collection)
+    return ComplianceMilvusStore(SCENARIO.faq_collection)
 
 
-def doc_store() -> MiniMilvusStore:
+def doc_store() -> ComplianceMilvusStore:
     """文档集合的 Milvus 存储实例。
 
     文档集合存储业务文档切分后的文本块（chunk），
     检索结果作为 LLM 生成答案的参考上下文。
     """
-    return MiniMilvusStore(SCENARIO.doc_collection)
+    return ComplianceMilvusStore(SCENARIO.doc_collection)
 
 
