@@ -1,0 +1,20 @@
+scenario_id = "enterprise_knowledge"
+display_name = "制度合规与安全作业RAG系统演示"
+industry = "工业运维与企业制度合规"
+description = "面向制度合规、工业运维和安全作业的知识问答场景。"
+assistant_name = "合规安全作业助手"
+business_domain = "制度合规、工业运维、安全作业知识库"
+support_contact = "合规与安全管理组"
+faq_collection = "compliance_safety_faq_hybrid_v1"
+doc_collection = "compliance_safety_doc_hybrid_v1"
+valid_sources = ["compliance", "operations", "security"]
+sample_questions = ["动火作业票需要哪些审批？", "设备点检发现异常怎么处理？", "外来人员进入作业区要注意什么？"]
+[source_labels]
+compliance = "制度合规"
+operations = "工业运维"
+security = "安全作业"
+
+[source_patterns]
+compliance = "制度|合规|审计|检查|记录|台账|整改|审批|作业票|许可|外来人员|承包商"
+operations = "设备|巡检|点检|保养|检修|异常|停机|备件|交接班|工单|运维"
+security = "安全|作业|动火|高处|受限空间|上锁挂牌|风险|隐患|应急|防护|监护"

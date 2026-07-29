@@ -1,0 +1,35 @@
+# Python runtime artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# IDE and OS metadata
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local logs and temporary outputs
+*.log
+logs/
+tmp/
+temp/
+
+# Large local model weights. Keep these out of normal Git history.
+models/
+!models/.gitkeep
+
+# Archived original sample binaries that are not part of the current demo scenario.
+scenarios/enterprise_knowledge/legacy_assets/

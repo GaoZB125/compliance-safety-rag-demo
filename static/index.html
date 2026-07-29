@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>制度合规与安全作业RAG系统演示</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <div class="brand">制度合规与安全作业RAG系统演示</div>
+        <div class="subtitle">面向制度合规、工业运维和安全作业的 RAG 问答闭环</div>
+      </div>
+      <div class="status-pill" id="statusPill">检查中</div>
+    </header>
+
+    <main class="layout">
+      <aside class="panel side-panel">
+        <div class="panel-title">当前设置</div>
+        <label class="field">
+          <span>业务来源</span>
+          <select id="sourceFilter">
+            <option value="">全部来源</option>
+          </select>
+        </label>
+        <div class="meta-list">
+          <div>
+            <span>场景</span>
+            <strong id="scenarioName">-</strong>
+          </div>
+          <div>
+            <span>知识库版本</span>
+            <strong id="kbVersion">-</strong>
+          </div>
+        </div>
+        <div class="panel-title small">LLM 配置</div>
+        <div class="meta-list compact">
+          <div>
+            <span>模型</span>
+            <strong id="llmModel">-</strong>
+          </div>
+          <div>
+            <span>Base URL</span>
+            <strong id="llmBaseUrl">-</strong>
+          </div>
+          <div>
+            <span>Key / 超时</span>
+            <strong id="llmRuntime">-</strong>
+          </div>
+          <div>
+            <span>配置文件</span>
+            <strong id="envFiles">-</strong>
+          </div>
+        </div>
+        <div class="panel-title small">检索配置</div>
+        <div class="meta-list compact">
+          <div>
+            <span>变体 / 重排</span>
+            <strong id="retrievalMode">-</strong>
+          </div>
+          <div>
+            <span>TopK</span>
+            <strong id="retrievalTopK">-</strong>
+          </div>
+        </div>
+        <div class="panel-title small">示例问题</div>
+        <div class="sample-list">
+          <button class="sample" data-question="动火作业票需要哪些审批">动火作业票需要哪些审批</button>
+          <button class="sample" data-question="那监护要求呢" data-history="动火作业票需要哪些审批">那监护要求呢</button>
+          <button class="sample" data-question="设备点检发现异常怎么处理">设备点检发现异常怎么处理</button>
+          <button class="sample" data-question="外来人员进入作业区要注意什么">外来人员进入作业区要注意什么</button>
+        </div>
+        <button class="secondary-btn" id="clearBtn">清空会话</button>
+      </aside>
+
+      <section class="panel chat-panel">
+        <div class="chat-header">
+          <div>
+            <div class="panel-title">知识问答</div>
+            <p>只保留最基础功能：提问、追问历史、来源过滤、答案和引用。</p>
+          </div>
+        </div>
+        <div class="messages" id="messages"></div>
+        <form class="composer" id="askForm">
+          <textarea id="queryInput" rows="1" placeholder="输入制度合规或安全作业问题，按 Enter 发送，Shift + Enter 换行"></textarea>
+          <button type="submit" id="sendBtn">发送</button>
+        </form>
+      </section>
+
+      <aside class="panel detail-panel">
+        <div class="panel-title">本轮诊断</div>
+        <div class="diagnostics" id="diagnostics">
+          <p class="muted">发送问题后显示 route、改写问题、查询变体和检索分数。</p>
+        </div>
+        <div class="panel-title small">引用来源</div>
+        <div class="sources" id="sources"></div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
+
